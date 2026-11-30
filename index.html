@@ -363,6 +363,13 @@
                     options: []
                 },
                 {
+                    id: "field_change_date",
+                    label: "変更した日（住所などが実際に変わった日）",
+                    type: "date",
+                    required: true,
+                    options: []
+                },
+                {
                     id: "field_zipcode",
                     label: "郵便番号（※ハイフンあり・半角数字）",
                     type: "text",
@@ -428,6 +435,8 @@
                     if (!appState.fields || !appState.staff || !appState.submissions) {
                         appState = DEFAULT_STATE;
                     }
+                    // 質問項目は常に最新の定義を使う（端末に残った古い項目で、新しい欄が出ない不具合を防ぐ）
+                    appState.fields = DEFAULT_STATE.fields;
                     if (!appState.adminPIN) {
                         appState.adminPIN = "1234";
                     }
